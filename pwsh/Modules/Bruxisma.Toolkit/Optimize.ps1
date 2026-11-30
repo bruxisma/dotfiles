@@ -1,3 +1,9 @@
+<#
+.SYNOPSIS
+Aggressively optimizes a PNG using oxipng.
+.REMARKS
+Currently only supports one file at a time.
+#>
 function Optimize-PNG {
   [CmdletBinding(SupportsShouldProcess)]
   param(
@@ -7,6 +13,8 @@ function Optimize-PNG {
     [ValidateNotNull()]
     [string]$Destination = ""
   )
+
+  $Optimizer = (Get-Command -Type Application -TotalCount 1 -Name oxipng).Source
 
   $File = Get-ChildItem -LiteralPath "$LiteralPath" -File
   # TODO: Support directories
@@ -18,7 +26,7 @@ function Optimize-PNG {
   }
 
   if ($PSCmdlet.ShouldProcess($Path, "Optimizing $File to $Destination")) {
-    oxipng "${File}" --opt max --alpha --strip safe --preserve --zopfli --out "${Destination}"
+    & $Optimizer "${File}" --opt max --alpha --strip safe --preserve --zopfli --out "${Destination}"
     Get-ChildItem -File -LiteralPath "${Destination}"
   }
 }
