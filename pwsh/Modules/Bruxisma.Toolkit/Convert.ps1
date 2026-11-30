@@ -119,8 +119,9 @@ function ConvertTo-HEVC {
       }
 
       Write-Progress @Progress
-
-      if (-not $PSCmdlet.ShouldProcess($File, $Arguments)) { continue }
+      if (-not $PSCmdlet.ShouldProcess($File, "${Converter} -hide_banner $($Arguments -join " ")")) {
+        continue
+      }
 
       Write-Verbose "Querying Input Video Codec"
       $Stream = & $Analyzer -hide_banner -output_format json -show_streams $File -select_streams v -loglevel quiet
