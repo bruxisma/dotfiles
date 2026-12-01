@@ -14,6 +14,7 @@ alias("act", "lua", "vim.lsp.buf.code_action()")
 alias("fmt", "lua", "vim.lsp.buf.format()")
 
 alias("files", "Telescope file_browser")
+alias("map", "Telescope keymaps")
 alias("ls", "Telescope buffers")
 
 alias("chmod", "Chmod")

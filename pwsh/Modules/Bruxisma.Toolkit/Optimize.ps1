@@ -21,7 +21,7 @@ function Optimize-PNG {
   if ($Destination -eq [String]::Empty) {
     $Destination = Join-Path $File.Directory "optimized-$($File.Name)"
   }
-  if (Test-Path -Container $Destination) {
+  if (Test-Path -PathType Container $Destination) {
     $Destination = Join-Path $Destination $File.Name
   }
 
