@@ -4,6 +4,33 @@ local augroup = vim.api.nvim_create_augroup
 augroup("ableton", { clear = true })
 augroup("max/msp", { clear = true })
 
+----------
+
+autocmd({ "BufReadPre", "FileReadPre" }, {
+  group = "ableton",
+  pattern = "*.adg",
+  command = "setlocal bin",
+})
+
+autocmd({ "BufReadPost", "FileReadPost"}, {
+  group = "ableton",
+  pattern = "*.adg",
+  callback = function(args)
+    local func = args.event == "FileAppendPre" and "gzip#appre" or "gzip#read"
+    vim.call(func, "gzip --decompress --no-name --suffix .adg")
+  end,
+})
+
+autocmd({ "BufWritePost", "FileWritePost", "FileAppendPost" }, {
+  group = "ableton",
+  pattern = "*.adg",
+  callback = function()
+    vim.call("gzip#write", "gzip --best --suffix .adg")
+  end,
+})
+
+---------
+
 autocmd("VimResized", {
   desc = "Automatically resize the window splits when resizing the window",
   command = "wincmd =",

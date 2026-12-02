@@ -6,7 +6,7 @@ using namespace System.IO
 Set-Variable -Scope Private -Option ReadOnly -Force -Name Separator -Value ([Path]::PathSeparator)
 Set-Variable -Scope Private -Name Paths -Value ([List[String]]::new((${env:PATH} -split ${private:Separator})))
 
-[Console]::OutputEncoding = [Encoding]::UTF8
+[Console]::OutputEncoding = [UTF8Encoding]::new()
 
 Import-Module Bruxisma.Toolkit
 
