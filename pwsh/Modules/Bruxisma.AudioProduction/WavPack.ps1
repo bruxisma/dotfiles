@@ -84,7 +84,7 @@ function ConvertFrom-WavPack {
       if ($Force -and (Test-Path -LiteralPath "${Target}" -PathType Leaf)) {
         Remove-Item -LiteralPath "${Target}" -Force
       }
-      if ($PSCmdlet.ShouldProcess(($File -replace "$PWD/", ''), "Converting to $(${Target} -replace "$PWD/", '')")) {
+      if ($PSCmdlet.ShouldProcess($File.FullName.Replace("$PWD/", ""), "Converting to $(${Target}.Replace("$PWD/", ''))")) {
         if ($File.Length) {
           wvunpack "--threads=${Threads}" -z -q "${File}" -o "${Target}"
           (Get-Item -LiteralPath ${Target}).LastWriteTime = $File.LastWriteTime
