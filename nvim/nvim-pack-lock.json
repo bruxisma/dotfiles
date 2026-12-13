@@ -44,7 +44,7 @@
       "src": "https://github.com/mason-org/mason.nvim"
     },
     "no-neck-pain": {
-      "rev": "02a835c850a4059cc3c3b7b23ab78f286d56cef8",
+      "rev": "c8fd09491f66be7b8efb7e95d56ed587e2028bff",
       "src": "https://github.com/shortcuts/no-neck-pain.nvim"
     },
     "notify": {
@@ -52,7 +52,7 @@
       "src": "https://github.com/rcarriga/nvim-notify"
     },
     "nvim-treesitter": {
-      "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
+      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -61,7 +61,7 @@
       "src": "https://github.com/nvim-lua/plenary.nvim"
     },
     "render-markdown": {
-      "rev": "54380ca2a56c2b4d87e6225bcbd4acc9e2411392",
+      "rev": "d0eec75532054052517b493f70d9e804fb40a35c",
       "src": "https://github.com/MeanderingProgrammer/markdown.nvim"
     },
     "sfz": {
@@ -77,7 +77,7 @@
       "src": "https://github.com/folke/todo-comments.nvim"
     },
     "trouble": {
-      "rev": "bd67efe408d4816e25e8491cc5ad4088e708a69a",
+      "rev": "2013559c707ee997a205b29fb21cdde058bb9ad7",
       "src": "https://github.com/folke/trouble.nvim"
     }
   }
